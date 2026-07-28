@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:shiro="http://shiro.apache.org">
+<head th:replace="~{commons::head('挂号详情')}"></head>
+<body>
+
+<div th:replace="~{commons::topbar}"></div>
+<div th:replace="~{commons::sidebar('reg')}"></div>
+
+<main role="main" class="main-content">
+    <h4 class="page-title"><span class="bar"></span> 挂号详情</h4>
+
+    <div class="card p-4 reveal" style="max-width:600px;">
+        <!-- 挂号信息 -->
+        <div class="row mb-3">
+            <div class="col-6"><strong>患者姓名：</strong><span th:text="${reg.patientName}"></span></div>
+            <div class="col-6"><strong>患者电话：</strong><span th:text="${reg.patientPhone}"></span></div>
+        </div>
+        <div class="row mb-3">
+            <div class="col-6"><strong>挂号科室：</strong><span th:text="${reg.dept != null ? reg.dept.name : '—'}"></span></div>
+            <div class="col-6"><strong>挂号医生：</strong><span th:text="${reg.doctor != null ? reg.doctor.name : '—'}"></span></div>
+        </div>
+        <div class="row mb-3">
+            <div class="col-6"><strong>排队序号：</strong><span th:text="${reg.sequenceNo}"></span></div>
+            <div class="col-6"><strong>挂号费：</strong>¥<span th:text="${reg.fee}"></span></div>
+        </div>
+        <div class="row mb-3">
+            <div class="col-6"><strong>挂号时间：</strong><span th:text="${reg.registerTime != null ? #temporals.format(reg.registerTime, 'yyyy-MM-dd HH:mm') : '—'}"></span></div>
+            <div class="col-6">
+                <strong>当前状态：</strong>
+                <span class="tag" style="display:inline-block"
+                      th:classappend="${reg.status == 0 ? 'tag-info' : (reg.status == 1 ? 'tag-warning' : (reg.status == 2 ? 'tag-success' : 'tag-danger'))}"
+                      th:text="${reg.statusText}"></span>
+            </div>
+        </div>
+        <div class="mb-3">
+            <strong>症状简述：</strong><span th:text="${reg.remark != null ? reg.remark : '无'}"></span>
+        </div>
+
+        <hr/>
+
+        <!-- 状态操作按钮 -->
+        <h6 class="fw-bold mb-3">状态流转</h6>
+        <div class="d-flex gap-2 flex-wrap">
+            <!-- 待诊→就诊中（医生/管理员） -->
+            <a th:if="${reg.status == 0}"
+               class="btn btn-warning btn-sm"
+               th:href="@{/reg/updateStatus(id=${reg.id}, status=1)}"
+               onclick="return confirm('确认开始就诊？')">
+                <i class="bi bi-play-fill me-1"></i> 开始就诊
+            </a>
+            <!-- 就诊中→已完成（医生/管理员） -->
+            <a th:if="${reg.status == 1}"
+               class="btn btn-success btn-sm"
+               th:href="@{/reg/updateStatus(id=${reg.id}, status=2)}"
+               onclick="return confirm('确认完成就诊？')">
+                <i class="bi bi-check-lg me-1"></i> 完成就诊
+            </a>
+            <!-- 待诊→取消（挂号员/管理员） -->
+            <a th:if="${reg.status == 0}"
+               class="btn btn-danger btn-sm"
+               th:href="@{/reg/updateStatus(id=${reg.id}, status=3)}"
+               onclick="return confirm('确认取消该挂号？')">
+                <i class="bi bi-x-lg me-1"></i> 取消挂号
+            </a>
+        </div>
+        <div th:if="${reg.status == 2 || reg.status == 3}" class="text-muted small mt-2">
+            <i class="bi bi-info-circle me-1"></i> 该挂号已完成/取消，无法再修改状态
+        </div>
+
+        <div class="mt-4">
+            <a class="btn btn-link text-decoration-none" th:href="@{/reg/list}">← 返回列表</a>
+        </div>
+    </div>
+</main>
+
+<th:block th:replace="~{commons::scripts}"></th:block>
+</body>
+</html>

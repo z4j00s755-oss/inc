@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{commons::head('新增用户')}"></head>
+<body>
+
+<div th:replace="~{commons::topbar}"></div>
+<div th:replace="~{commons::sidebar('user')}"></div>
+
+<main role="main" class="main-content">
+    <h4 class="page-title"><span class="bar"></span> 新增用户</h4>
+
+    <form th:action="@{/user/add}" method="post" class="card p-4 reveal" style="max-width:780px;">
+        <div class="row g-3">
+            <div class="col-md-6">
+                <label class="form-label">用户名（登录用）</label>
+                <input name="name" class="form-control" required placeholder="登录用户名"/>
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">密码</label>
+                <input name="password" class="form-control" value="123456" required/>
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">真实姓名</label>
+                <input name="realName" class="form-control" placeholder="真实姓名"/>
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">性别</label>
+                <div class="d-flex gap-4 pt-2">
+                    <div class="form-check">
+                        <input class="form-check-input" type="radio" name="sex" id="sex0" value="0" checked/>
+                        <label class="form-check-label" for="sex0">男</label>
+                    </div>
+                    <div class="form-check">
+                        <input class="form-check-input" type="radio" name="sex" id="sex1" value="1"/>
+                        <label class="form-check-label" for="sex1">女</label>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">电话</label>
+                <input name="phone" class="form-control"/>
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">角色</label>
+                <select name="roleId" class="form-select">
+                    <option value="">请选择角色</option>
+                    <option value="1">管理员</option>
+                    <option value="2">挂号员</option>
+                    <option value="3">医生</option>
+                </select>
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">所属科室</label>
+                <select name="deptId" class="form-select">
+                    <option value="">无</option>
+                    <option th:each="d : ${deptList}" th:value="${d.id}" th:text="${d.name}"></option>
+                </select>
+            </div>
+        </div>
+        <div class="mt-4">
+            <button type="submit" class="btn btn-primary"><i class="bi bi-check-lg me-1"></i>保存</button>
+            <a class="btn btn-link text-decoration-none" th:href="@{/user/list}">取消</a>
+        </div>
+    </form>
+</main>
+
+<th:block th:replace="~{commons::scripts}"></th:block>
+</body>
+</html>

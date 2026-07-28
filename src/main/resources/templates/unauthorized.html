@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{commons::head('无权限')}"></head>
+<body class="unauth-page">
+    <div>
+        <div class="code">403</div>
+        <h3 class="mt-2" style="font-weight:700;">权限不足</h3>
+        <p class="text-secondary mb-4">抱歉,您当前账号没有访问该页面的权限</p>
+        <a class="btn btn-primary" th:href="@{/user/dashboard}">
+            <i class="bi bi-house-door me-1"></i> 返回首页
+        </a>
+    </div>
+</body>
+</html>

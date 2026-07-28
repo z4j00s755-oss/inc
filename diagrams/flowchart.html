@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head><meta charset="UTF-8"><title>挂号业务流程</title><style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Arial,sans-serif;background:#fff;display:flex;justify-content:center;align-items:center;min-height:100vh}
+.diagram{width:780px;padding:30px}
+.title{text-align:center;font-size:18px;font-weight:bold;margin-bottom:24px;color:#333}
+.flow{display:flex;flex-direction:column;align-items:center;gap:8px}
+.step{border-radius:10px;padding:10px 24px;text-align:center;font-size:13px;font-weight:bold;min-width:260px}
+.start-end{background:#eef2ff;border:2px solid #6366f1;color:#4f46e5;border-radius:24px}
+.action{background:#ecfdf5;border:2px solid #10b981;color:#059669}
+.decision{background:#fffbeb;border:2px solid #f59e0b;color:#d97706;border-radius:4px;transform:rotate(0)}
+.sys{background:#fdf2f8;border:2px solid #ec4899;color:#be185d}
+.arrow{font-size:20px;color:#999}
+.branch{display:flex;gap:60px;align-items:flex-start}
+.branch-col{display:flex;flex-direction:column;align-items:center;gap:8px}
+.branch-label{font-size:11px;color:#666;margin-bottom:4px}
+</style></head>
+<body>
+<div class="diagram">
+<div class="title">图4-2 挂号业务流程图</div>
+<div class="flow">
+
+<div class="step start-end">🏥 患者到院</div>
+<div class="arrow">▼</div>
+<div class="step action">挂号员选择科室</div>
+<div class="arrow">▼</div>
+<div class="step sys">系统 AJAX 联动加载该科室医生列表</div>
+<div class="arrow">▼</div>
+<div class="step action">挂号员选择接诊医生</div>
+<div class="arrow">▼</div>
+<div class="step action">录入患者信息（姓名/电话/身份证）</div>
+<div class="arrow">▼</div>
+<div class="step sys">系统自动计算排队序号<br>（当日该医生已挂号数+1）</div>
+<div class="arrow">▼</div>
+<div class="step decision">是否超过每日最大接诊量？</div>
+<div class="branch">
+  <div class="branch-col">
+    <div class="branch-label" style="color:#dc2626">是：超限</div>
+    <div class="arrow">▼</div>
+    <div class="step" style="background:#fef2f2;border:2px solid #ef4444;color:#dc2626">❌ 提示"该医生号已满"<br>请选择其他医生</div>
+  </div>
+  <div class="branch-col">
+    <div class="branch-label" style="color:#059669">否：正常</div>
+    <div class="arrow">▼</div>
+    <div class="step" style="background:#f0fdf4;border:2px solid #22c55e;color:#15803d">✅ 创建挂号记录<br>状态：待就诊(status=0)</div>
+  </div>
+</div>
+<div style="margin-top:8px"></div>
+<div class="arrow">▼</div>
+<div class="step action">患者候诊</div>
+<div class="arrow">▼</div>
+<div class="step action">医生叫号接诊 → 状态改为"就诊中"(1)</div>
+<div class="arrow">▼</div>
+<div class="step action" style="background:#f0fdf4;border:2px solid #22c55e;color:#15803d">完成就诊 → 状态改为"已完成"(2)</div>
+<div class="arrow">▼</div>
+<div class="step start-end">✅ 就诊结束</div>
+
+<div style="margin-top:16px;text-align:center;font-size:12px;color:#999">※ 挂号员/管理员可将待诊挂号取消 → 状态改为"已取消"(3)</div>
+</div>
+</div>
+</body></html>

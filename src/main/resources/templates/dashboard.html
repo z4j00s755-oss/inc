@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:shiro="http://shiro.apache.org">
+<head th:replace="~{commons::head('仪表盘')}"></head>
+<body>
+
+<div th:replace="~{commons::topbar}"></div>
+<div th:replace="~{commons::sidebar('dashboard')}"></div>
+
+<main role="main" class="main-content">
+    <h4 class="page-title"><span class="bar"></span> 仪表盘</h4>
+    <p class="text-muted mb-4">
+        欢迎回来,<strong><shiro:principal property="name"/></strong>! 以下是今日门诊概览。
+    </p>
+
+    <!-- 统计卡片 -->
+    <div class="row g-4 mb-4">
+        <div class="col-md-4">
+            <div class="card stat-card hover-lift reveal p-4">
+                <i class="bi bi-calendar-check-fill stat-icon"></i>
+                <div class="text-muted mb-1">今日挂号数</div>
+                <div class="stat-value count-up" th:data-target="${todayCount}" th:text="0">0</div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card stat-card green hover-lift reveal p-4">
+                <i class="bi bi-heart-pulse-fill stat-icon"></i>
+                <div class="text-muted mb-1">医生总数</div>
+                <div class="stat-value count-up" th:data-target="${doctorCount}" th:text="0">0</div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card stat-card orange hover-lift reveal p-4">
+                <i class="bi bi-diagram-3-fill stat-icon"></i>
+                <div class="text-muted mb-1">科室总数</div>
+                <div class="stat-value count-up" th:data-target="${deptCount}" th:text="0">0</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 快捷入口（按权限显隐） -->
+    <h4 class="page-title"><span class="bar"></span> 快捷入口</h4>
+    <div class="row g-4">
+        <div class="col-md-4" shiro:hasPermission="dept:list">
+            <a th:href="@{/dept/list}" class="text-reset d-block">
+                <div class="card hover-lift reveal p-4 h-100">
+                    <div class="d-flex align-items-center">
+                        <i class="bi bi-diagram-3-fill fs-1 me-3" style="color:var(--primary)"></i>
+                        <div>
+                            <div class="fw-bold">科室管理</div>
+                            <div class="text-muted small">维护科室信息</div>
+                        </div>
+                    </div>
+                </div>
+            </a>
+        </div>
+        <div class="col-md-4" shiro:hasPermission="doctor:list">
+            <a th:href="@{/doctor/list}" class="text-reset d-block">
+                <div class="card hover-lift reveal p-4 h-100">
+                    <div class="d-flex align-items-center">
+                        <i class="bi bi-heart-pulse-fill fs-1 me-3" style="color:var(--success)"></i>
+                        <div>
+                            <div class="fw-bold">医生管理</div>
+                            <div class="text-muted small">管理医生信息与排班</div>
+                        </div>
+                    </div>
+                </div>
+            </a>
+        </div>
+        <div class="col-md-4" shiro:hasPermission="reg:list">
+            <a th:href="@{/reg/list}" class="text-reset d-block">
+                <div class="card hover-lift reveal p-4 h-100">
+                    <div class="d-flex align-items-center">
+                        <i class="bi bi-calendar-check-fill fs-1 me-3" style="color:var(--warning)"></i>
+                        <div>
+                            <div class="fw-bold">挂号管理</div>
+                            <div class="text-muted small">新建挂号 / 查看记录 / 状态流转</div>
+                        </div>
+                    </div>
+                </div>
+            </a>
+        </div>
+    </div>
+</main>
+
+<th:block th:replace="~{commons::scripts}"></th:block>
+</body>
+</html>

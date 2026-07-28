@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head><meta charset="UTF-8"><title>数据库E-R图</title><style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Arial,sans-serif;background:#fff;display:flex;justify-content:center;align-items:center;min-height:100vh}
+.diagram{width:960px;padding:30px}
+.title{text-align:center;font-size:18px;font-weight:bold;margin-bottom:24px;color:#333}
+.er-container{display:flex;flex-wrap:wrap;gap:20px;justify-content:center;align-items:flex-start}
+.entity-box{border-radius:10px;overflow:hidden;min-width:200px;box-shadow:0 2px 8px rgba(0,0,0,.1)}
+.entity-name{text-align:center;font-weight:bold;font-size:14px;padding:10px;color:#fff}
+.attr-list{padding:6px 10px;background:#fff;font-size:12px}
+.attr{padding:3px 6px;border-bottom:1px solid #f0f0f0}
+.pk{color:#dc2626;font-weight:bold}
+.fk{color:#7c3aed;font-style:italic}
+.normal{color:#333}
+.rel-container{display:flex;align-items:center;font-size:11px;color:#666;min-width:60px;justify-content:center;flex-direction:column;gap:2px}
+.rel-line{font-size:16px}
+</style></head>
+<body>
+<div class="diagram">
+<div class="title">图4-3 数据库E-R图</div>
+<div class="er-container">
+
+<!-- Role -->
+<div class="entity-box">
+  <div class="entity-name" style="background:#7c3aed">角色 (role)</div>
+  <div class="attr-list">
+    <div class="attr"><span class="pk">🔑 id</span> <span class="normal">INT</span></div>
+    <div class="attr"><span class="normal">name 角色名称 VARCHAR(50)</span></div>
+    <div class="attr"><span class="normal">perms 权限串 VARCHAR(255)</span></div>
+  </div>
+</div>
+
+<div class="rel-container">
+  <div class="rel-line">1 ─── N</div>
+  <div style="font-size:10px">拥有</div>
+</div>
+
+<!-- User -->
+<div class="entity-box">
+  <div class="entity-name" style="background:#4f46e5">用户 (user)</div>
+  <div class="attr-list">
+    <div class="attr"><span class="pk">🔑 id</span> <span class="normal">INT</span></div>
+    <div class="attr"><span class="normal">name 用户名 VARCHAR(50)</span></div>
+    <div class="attr"><span class="normal">password 密码 VARCHAR(100)</span></div>
+    <div class="attr"><span class="normal">real_name 真实姓名 VARCHAR(50)</span></div>
+    <div class="attr"><span class="fk"># role_id FK INT</span></div>
+    <div class="attr"><span class="fk"># dept_id FK INT</span></div>
+  </div>
+</div>
+
+</div>
+<div style="display:flex;gap:20px;justify-content:center;margin-top:24px;flex-wrap:wrap">
+
+<!-- Dept -->
+<div class="entity-box">
+  <div class="entity-name" style="background:#059669">科室 (dept)</div>
+  <div class="attr-list">
+    <div class="attr"><span class="pk">🔑 id</span> <span class="normal">INT</span></div>
+    <div class="attr"><span class="normal">name 科室名称 VARCHAR(50)</span></div>
+    <div class="attr"><span class="normal">location 位置 VARCHAR(50)</span></div>
+    <div class="attr"><span class="normal">phone 电话 VARCHAR(15)</span></div>
+  </div>
+</div>
+
+<div style="display:flex;flex-direction:column;align-items:center;gap:8px">
+  <div style="display:flex;align-items:center;gap:6px;font-size:11px;color:#666">
+    <span>1</span><span>───</span><span>N</span>
+  </div>
+  <div style="font-size:10px;color:#666">拥有</div>
+  <div style="display:flex;align-items:center;gap:6px;font-size:11px;color:#666">
+    <span>1</span><span>───</span><span>N</span>
+  </div>
+  <div style="font-size:10px;color:#666">挂号</div>
+</div>
+
+<!-- Doctor -->
+<div class="entity-box">
+  <div class="entity-name" style="background:#f59e0b">医生 (doctor)</div>
+  <div class="attr-list">
+    <div class="attr"><span class="pk">🔑 id</span> <span class="normal">INT</span></div>
+    <div class="attr"><span class="normal">name 姓名 VARCHAR(50)</span></div>
+    <div class="attr"><span class="normal">title 职称 VARCHAR(20)</span></div>
+    <div class="attr"><span class="normal">specialty 专长 VARCHAR(100)</span></div>
+    <div class="attr"><span class="fk"># dept_id FK INT</span></div>
+    <div class="attr"><span class="normal">max_patients 限号 INT</span></div>
+  </div>
+</div>
+
+<div style="display:flex;flex-direction:column;align-items:center;gap:8px">
+  <div style="display:flex;align-items:center;gap:6px;font-size:11px;color:#666">
+    <span>1</span><span>───</span><span>N</span>
+  </div>
+  <div style="font-size:10px;color:#666">接诊</div>
+</div>
+
+<!-- Register -->
+<div class="entity-box">
+  <div class="entity-name" style="background:#dc2626">挂号记录 (register)</div>
+  <div class="attr-list">
+    <div class="attr"><span class="pk">🔑 id</span> <span class="normal">INT</span></div>
+    <div class="attr"><span class="normal">patient_name 患者 VARCHAR(50)</span></div>
+    <div class="attr"><span class="normal">patient_phone 电话 VARCHAR(15)</span></div>
+    <div class="attr"><span class="fk"># dept_id FK INT</span></div>
+    <div class="attr"><span class="fk"># doctor_id FK INT</span></div>
+    <div class="attr"><span class="normal">sequence_no 排队号 INT</span></div>
+    <div class="attr"><span class="normal">status 状态 TINYINT</span></div>
+  </div>
+</div>
+
+</div>
+
+<div style="text-align:center;margin-top:16px;font-size:11px;color:#999">
+🔑 主键 &nbsp;|&nbsp; <span style="color:#7c3aed"># 外键</span> &nbsp;|&nbsp; 1 ─── N 一对多关系
+</div>
+</div>
+</body></html>

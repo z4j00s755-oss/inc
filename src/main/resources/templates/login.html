@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{commons::head('登录')}"></head>
+<body class="login-page">
+
+    <div class="shape"></div>
+    <div class="shape"></div>
+    <div class="shape"></div>
+    <div class="shape"></div>
+
+    <div class="login-card">
+        <div class="login-icon"><i class="bi bi-heart-pulse-fill"></i></div>
+        <h3>医院门诊挂号管理系统</h3>
+        <p class="subtitle">请登录以继续使用</p>
+
+        <form th:action="@{/user/login}" method="post">
+            <div th:if="${msg}" class="alert-login mb-3">
+                <i class="bi bi-exclamation-triangle-fill me-1"></i>
+                <span th:text="${msg}"></span>
+            </div>
+
+            <div class="input-group mb-3">
+                <span class="input-group-text"><i class="bi bi-person"></i></span>
+                <input type="text" name="name" class="form-control" placeholder="用户名"
+                       th:value="${name}" required autofocus/>
+            </div>
+
+            <div class="input-group mb-4">
+                <span class="input-group-text"><i class="bi bi-lock"></i></span>
+                <input type="password" name="password" class="form-control" placeholder="密码" required/>
+            </div>
+
+            <button type="submit" class="btn btn-login">登 录</button>
+        </form>
+
+        <p class="text-center text-muted mt-4" style="font-size:.8rem;">
+            默认账号 admin / ghy01 / doc01 · 密码均为 123456
+        </p>
+    </div>
+
+    <th:block th:replace="~{commons::scripts}"></th:block>
+</body>
+</html>

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head><meta charset="UTF-8"><title>系统功能结构图</title><style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Arial,sans-serif;background:#fff;display:flex;justify-content:center;align-items:center;min-height:100vh}
+.diagram{width:900px;padding:40px}
+.title{text-align:center;font-size:18px;font-weight:bold;margin-bottom:24px;color:#333}
+.top-box{border:3px solid #4f46e5;border-radius:12px;padding:16px 32px;text-align:center;background:linear-gradient(135deg,#eef2ff,#e0e7ff);font-weight:bold;font-size:16px;color:#4f46e5;margin-bottom:16px;width:400px;margin-left:auto;margin-right:auto}
+.row{display:flex;gap:12px;justify-content:center;margin-bottom:12px;flex-wrap:wrap}
+.level-label{font-size:11px;color:#999;text-align:center;min-width:60px;display:flex;align-items:center;justify-content:flex-end;padding-right:8px}
+.box{border-radius:8px;padding:10px 14px;text-align:center;font-size:12px;font-weight:bold;min-width:120px}
+.present{background:#eef2ff;border:1.5px solid #6366f1;color:#4f46e5}
+.control{background:#ecfdf5;border:1.5px solid #10b981;color:#059669}
+.service{background:#fffbeb;border:1.5px solid #f59e0b;color:#d97706}
+.infra{background:#fdf2f8;border:1.5px solid #ec4899;color:#be185d}
+.data{background:#f0fdf4;border:1.5px solid #22c55e;color:#15803d}
+.db{background:#fef2f2;border:1.5px solid #ef4444;color:#dc2626}
+.connector{text-align:center;font-size:18px;color:#999;margin:2px 0}
+</style></head>
+<body>
+<div class="diagram">
+<div class="title">图4-1 系统分层架构图</div>
+
+<div class="top-box">🏥 医院门诊挂号管理系统</div>
+<div class="connector">▼</div>
+
+<div class="row"><div class="level-label">表现层</div>
+  <div class="box present">Thymeleaf<br>模板引擎</div>
+  <div class="box present">Bootstrap 5<br>响应式UI</div>
+  <div class="box present">ECharts 5<br>数据可视化</div>
+  <div class="box present">jQuery<br>AJAX交互</div>
+</div>
+<div class="connector">▼</div>
+
+<div class="row"><div class="level-label">控制层</div>
+  <div class="box control">UserController</div>
+  <div class="box control">DeptController</div>
+  <div class="box control">DoctorController</div>
+  <div class="box control">RegisterController</div>
+  <div class="box control">ReportController</div>
+</div>
+<div class="connector">▼</div>
+
+<div class="row"><div class="level-label">业务层</div>
+  <div class="box service">UserService</div>
+  <div class="box service">DeptService</div>
+  <div class="box service">DoctorService</div>
+  <div class="box service">RegisterService</div>
+  <div class="box service" style="background:#fef3c7">挂号状态机<br>排队序号</div>
+</div>
+<div class="connector">▼</div>
+
+<div class="row"><div class="level-label">安全/缓存</div>
+  <div class="box infra">Apache Shiro<br>认证授权</div>
+  <div class="box infra">Redis<br>热点缓存</div>
+  <div class="box infra">@ControllerAdvice<br>全局异常</div>
+</div>
+<div class="connector">▼</div>
+
+<div class="row"><div class="level-label">持久层</div>
+  <div class="box data">UserRepo</div>
+  <div class="box data">DeptRepo</div>
+  <div class="box data">DoctorRepo</div>
+  <div class="box data">RegisterRepo</div>
+</div>
+<div class="connector">▼</div>
+
+<div style="text-align:center">
+  <div class="box db" style="display:inline-block;font-size:14px;padding:14px 32px">🗄️ MySQL 8.0 · hospital 数据库<br>dept / doctor / register / user / role</div>
+</div>
+</div>
+</body></html>

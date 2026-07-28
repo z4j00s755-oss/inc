@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:shiro="http://shiro.apache.org">
+<head th:replace="~{commons::head('数据报表')}"></head>
+<body>
+
+<div th:replace="~{commons::topbar}"></div>
+<div th:replace="~{commons::sidebar('report')}"></div>
+
+<main role="main" class="main-content">
+    <h4 class="page-title"><span class="bar"></span> 数据报表</h4>
+    <p class="text-muted mb-4">门诊挂号数据统计（柱状图 / 饼图 / 折线图）</p>
+
+    <!-- 柱状图：各科室挂号量 -->
+    <div class="row g-4 mb-4">
+        <div class="col-lg-6">
+            <div class="card p-3 reveal h-100">
+                <h6 class="text-center fw-bold mb-2"><i class="bi bi-bar-chart-line-fill text-primary me-1"></i>各科室挂号量（柱状图）</h6>
+                <div id="chart-bar" style="height:380px;"></div>
+            </div>
+        </div>
+        <!-- 饼图：挂号状态分布 -->
+        <div class="col-lg-6">
+            <div class="card p-3 reveal h-100">
+                <h6 class="text-center fw-bold mb-2"><i class="bi bi-pie-chart-fill text-success me-1"></i>挂号状态分布（玫瑰饼图）</h6>
+                <div id="chart-pie" style="height:380px;"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 折线图：近7天挂号趋势 -->
+    <div class="row">
+        <div class="col-12">
+            <div class="card p-3 reveal">
+                <h6 class="text-center fw-bold mb-2"><i class="bi bi-graph-up text-info me-1"></i>近7天挂号趋势（折线图）</h6>
+                <div id="chart-line" style="height:360px;"></div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<th:block th:replace="~{commons::scripts}"></th:block>
+<script th:src="@{/webjars/echarts/5.5.1/dist/echarts.min.js}"></script>
+<script>
+$(function () {
+
+    // ---- 柱状图：各科室挂号量 ----
+    $.get('/report/deptCount', function (data) {
+        var bar = echarts.init(document.getElementById('chart-bar'));
+        bar.setOption({
+            tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' } },
+            grid: { left: 50, right: 20, top: 20, bottom: 50 },
+            xAxis: {
+                type: 'category',
+                data: data.map(function(d){return d.name;}),
+                axisLabel: { interval: 0, color: '#64748b', rotate: 30 }
+            },
+            yAxis: { type: 'value', minInterval: 1, axisLabel: { color: '#64748b' } },
+            series: [{
+                type: 'bar',
+                data: data.map(function(d){return d.value;}),
+                barWidth: '50%',
+                itemStyle: {
+                    borderRadius: [8, 8, 0, 0],
+                    color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
+                        { offset: 0, color: '#6366f1' },
+                        { offset: 1, color: '#4f46e5' }
+                    ])
+                }
+            }]
+        });
+    });
+
+    // ---- 玫瑰饼图：挂号状态分布 ----
+    $.get('/report/statusDist', function (data) {
+        var pie = echarts.init(document.getElementById('chart-pie'));
+        pie.setOption({
+            tooltip: { trigger: 'item', formatter: '{b}: {c} 条 ({d}%)' },
+            legend: { bottom: 0, type: 'scroll' },
+            series: [{
+                type: 'pie',
+                radius: ['18%', '70%'],
+                roseType: 'area',
+                center: ['50%', '46%'],
+                data: data.map(function(d){return {name:d.name, value:d.value};}),
+                itemStyle: { borderRadius: 6, borderColor: '#fff', borderWidth: 2 },
+                label: { color: '#64748b' },
+                animationType: 'scale',
+                animationEasing: 'elasticOut'
+            }]
+        });
+    });
+
+    // ---- 折线图：近7天挂号趋势 ----
+    $.get('/report/trend', function (data) {
+        var line = echarts.init(document.getElementById('chart-line'));
+        line.setOption({
+            tooltip: { trigger: 'axis' },
+            grid: { left: 50, right: 30, top: 20, bottom: 40 },
+            xAxis: {
+                type: 'category',
+                data: data.map(function(d){return d.date;}),
+                axisLabel: { color: '#64748b' }
+            },
+            yAxis: { type: 'value', minInterval: 1, axisLabel: { color: '#64748b' } },
+            series: [{
+                type: 'line',
+                data: data.map(function(d){return d.value;}),
+                smooth: true,
+                lineStyle: { color: '#6366f1', width: 3 },
+                itemStyle: { color: '#6366f1' },
+                areaStyle: { color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
+                    { offset: 0, color: 'rgba(99,102,241,0.3)' },
+                    { offset: 1, color: 'rgba(99,102,241,0.02)' }
+                ])}
+            }]
+        });
+    });
+
+    // 响应式
+    $(window).on('resize', function () {
+        echarts.getInstanceByDom(document.getElementById('chart-bar'))?.resize();
+        echarts.getInstanceByDom(document.getElementById('chart-pie'))?.resize();
+        echarts.getInstanceByDom(document.getElementById('chart-line'))?.resize();
+    });
+});
+</script>
+</body>
+</html>

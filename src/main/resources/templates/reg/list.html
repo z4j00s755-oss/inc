@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:shiro="http://shiro.apache.org">
+<head th:replace="~{commons::head('挂号管理')}"></head>
+<body>
+
+<div th:replace="~{commons::topbar}"></div>
+<div th:replace="~{commons::sidebar('reg')}"></div>
+
+<main role="main" class="main-content">
+    <h4 class="page-title"><span class="bar"></span> 挂号管理</h4>
+
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <div class="d-flex gap-2">
+            <a shiro:hasPermission="reg:toAdd" class="btn btn-primary"
+               th:href="@{/reg/toAdd}">
+                <i class="bi bi-plus-lg me-1"></i> 新建挂号
+            </a>
+            <select class="form-select w-auto" onchange="filter()" id="filterDept">
+                <option value="">全部科室</option>
+                <option th:each="d : ${deptList}" th:value="${d.id}"
+                        th:text="${d.name}" th:selected="${deptId != null && deptId == d.id}"></option>
+            </select>
+            <select class="form-select w-auto" onchange="filter()" id="filterStatus">
+                <option value="">全部状态</option>
+                <option value="0" th:selected="${status != null && status == 0}">待就诊</option>
+                <option value="1" th:selected="${status != null && status == 1}">就诊中</option>
+                <option value="2" th:selected="${status != null && status == 2}">已完成</option>
+                <option value="3" th:selected="${status != null && status == 3}">已取消</option>
+            </select>
+        </div>
+        <span class="text-muted small">共 <strong th:text="${pageInfo.totalElements}">0</strong> 条</span>
+    </div>
+
+    <div class="card table-card reveal">
+        <div class="table-responsive">
+            <table class="table align-middle">
+                <thead>
+                <tr>
+                    <th>序号</th>
+                    <th>患者</th>
+                    <th>科室</th>
+                    <th>医生</th>
+                    <th>挂号时间</th>
+                    <th>排队号</th>
+                    <th>状态</th>
+                    <th>费用</th>
+                    <th class="text-end">操作</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="r : ${pageInfo.content}">
+                    <td th:text="${r.sequenceNo}">1</td>
+                    <td>
+                        <span th:text="${r.patientName}">患者</span>
+                        <small class="d-block text-muted" th:text="${r.patientPhone}"></small>
+                    </td>
+                    <td><span class="tag tag-primary" th:text="${r.dept != null ? r.dept.name : '—'}">科室</span></td>
+                    <td><span class="tag tag-success" th:text="${r.doctor != null ? r.doctor.name : '—'}">医生</span></td>
+                    <td th:text="${r.registerTime != null ? #temporals.format(r.registerTime, 'MM-dd HH:mm') : '—'}">--</td>
+                    <td th:text="${r.sequenceNo}">1</td>
+                    <td>
+                        <span class="tag"
+                              th:classappend="${r.status == 0 ? 'tag-info' : (r.status == 1 ? 'tag-warning' : (r.status == 2 ? 'tag-success' : 'tag-danger'))}"
+                              th:text="${r.statusText}">状态</span>
+                    </td>
+                    <td th:text="${r.fee}">0.00</td>
+                    <td class="text-end text-nowrap">
+                        <a shiro:hasPermission="reg:toEdit" class="btn-light-action"
+                           th:href="@{|/reg/toEdit/${r.id}|}" title="查看/修改状态">
+                            <i class="bi bi-pencil"></i>
+                        </a>
+                        <a shiro:hasPermission="reg:delete" class="btn-light-action danger"
+                           data-confirm="确定删除该挂号记录吗？"
+                           th:data-href="@{|/reg/delete/${r.id}|}" title="删除">
+                            <i class="bi bi-trash"></i>
+                        </a>
+                    </td>
+                </tr>
+                <tr th:if="${pageInfo.content.isEmpty()}">
+                    <td colspan="9" class="text-center text-muted py-5">
+                        <i class="bi bi-inbox fs-1 d-block mb-2 opacity-50"></i>暂无挂号记录
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <nav th:if="${pageInfo.totalPages > 1}" class="mt-4">
+        <ul class="pagination justify-content-center">
+            <li class="page-item" th:classappend="${pageInfo.first} ? 'disabled'">
+                <a class="page-link" th:href="@{/reg/list(pageNum=${pageInfo.number}, deptId=${deptId}, status=${status})}">
+                    <i class="bi bi-chevron-left"></i>
+                </a>
+            </li>
+            <li class="page-item" th:each="i : ${#numbers.sequence(1, pageInfo.totalPages)}"
+                th:classappend="${i == pageInfo.number + 1} ? 'active'">
+                <a class="page-link" th:href="@{/reg/list(pageNum=${i}, deptId=${deptId}, status=${status})}" th:text="${i}">1</a>
+            </li>
+            <li class="page-item" th:classappend="${pageInfo.last} ? 'disabled'">
+                <a class="page-link" th:href="@{/reg/list(pageNum=${pageInfo.number + 2}, deptId=${deptId}, status=${status})}">
+                    <i class="bi bi-chevron-right"></i>
+                </a>
+            </li>
+        </ul>
+    </nav>
+</main>
+
+<th:block th:replace="~{commons::scripts}"></th:block>
+<script>
+function filter() {
+    var dept = document.getElementById('filterDept').value;
+    var status = document.getElementById('filterStatus').value;
+    var url = '?pageNum=1';
+    if (dept) url += '&deptId=' + dept;
+    if (status) url += '&status=' + status;
+    location.href = url;
+}
+</script>
+</body>
+</html>

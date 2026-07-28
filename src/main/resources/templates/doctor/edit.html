@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{commons::head('编辑医生')}"></head>
+<body>
+
+<div th:replace="~{commons::topbar}"></div>
+<div th:replace="~{commons::sidebar('doctor')}"></div>
+
+<main role="main" class="main-content">
+    <h4 class="page-title"><span class="bar"></span> 编辑医生</h4>
+
+    <form th:action="@{/doctor/edit}" method="post" enctype="multipart/form-data" class="card p-4 reveal" style="max-width:780px;">
+        <input type="hidden" name="id" th:value="${doctor.id}"/>
+        <input type="hidden" name="avatar" th:value="${doctor.avatar}"/>
+        <div class="row g-3">
+            <div class="col-md-6">
+                <label class="form-label">医生姓名</label>
+                <input name="name" class="form-control" required th:value="${doctor.name}"/>
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">职称</label>
+                <select name="title" class="form-select">
+                    <option value="主任医师" th:selected="${doctor.title == '主任医师'}">主任医师</option>
+                    <option value="副主任医师" th:selected="${doctor.title == '副主任医师'}">副主任医师</option>
+                    <option value="主治医师" th:selected="${doctor.title == '主治医师'}">主治医师</option>
+                    <option value="住院医师" th:selected="${doctor.title == '住院医师'}">住院医师</option>
+                </select>
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">所属科室</label>
+                <select name="deptId" class="form-select" required>
+                    <option th:each="d : ${deptList}" th:value="${d.id}"
+                            th:text="${d.name}" th:selected="${doctor.deptId == d.id}"></option>
+                </select>
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">联系电话</label>
+                <input name="phone" class="form-control" th:value="${doctor.phone}"/>
+            </div>
+            <div class="col-12">
+                <label class="form-label">专长描述</label>
+                <textarea name="specialty" class="form-control" rows="2" th:text="${doctor.specialty}"></textarea>
+            </div>
+            <div class="col-12">
+                <label class="form-label">出诊安排</label>
+                <input name="schedule" class="form-control" th:value="${doctor.schedule}"/>
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">每日最大接诊量</label>
+                <input type="number" name="maxPatients" class="form-control" th:value="${doctor.maxPatients}" min="1" max="100"/>
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">头像上传（留空则不修改）</label>
+                <input type="file" name="avatarFile" class="form-control" accept="image/*"/>
+                <div th:if="${doctor.avatar != null}" class="mt-1 small text-muted">
+                    当前头像: <a th:href="${doctor.avatar}" target="_blank">查看</a>
+                </div>
+            </div>
+        </div>
+        <div class="mt-4">
+            <button type="submit" class="btn btn-primary"><i class="bi bi-check-lg me-1"></i>保存</button>
+            <a class="btn btn-link text-decoration-none" th:href="@{/doctor/list}">取消</a>
+        </div>
+    </form>
+</main>
+
+<th:block th:replace="~{commons::scripts}"></th:block>
+</body>
+</html>

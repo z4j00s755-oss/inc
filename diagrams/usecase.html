@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head><meta charset="UTF-8"><title>角色用例图</title><style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Arial,sans-serif;background:#fff;display:flex;justify-content:center;align-items:center;min-height:100vh}
+.diagram{width:800px;padding:40px}
+.title{text-align:center;font-size:18px;font-weight:bold;margin-bottom:30px;color:#333}
+.grid{display:flex;gap:40px;justify-content:center}
+.actor-box{border:2px solid #4f46e5;border-radius:12px;padding:20px;width:150px;text-align:center;background:#eef2ff}
+.actor-icon{font-size:36px;margin-bottom:8px}
+.actor-name{font-weight:bold;font-size:14px;color:#4f46e5;margin-bottom:4px}
+.actor-desc{font-size:11px;color:#666}
+.use-case-box{border:2px solid #059669;border-radius:12px;padding:16px 12px;width:160px;text-align:center;background:#ecfdf5;margin-bottom:10px}
+.use-case-name{font-weight:bold;font-size:13px;color:#059669}
+.arrow{display:flex;align-items:center;font-size:20px;color:#999}
+.system-border{border:2px dashed #f59e0b;border-radius:16px;padding:24px 16px;background:#fffbeb}
+.system-title{text-align:center;font-size:12px;color:#d97706;margin-bottom:12px;font-weight:bold}
+.row{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+</style></head>
+<body>
+<div class="diagram">
+<div class="title">图3-1 系统角色用例图</div>
+<div class="grid">
+  <div style="display:flex;flex-direction:column;gap:40px;align-items:center">
+    <div class="actor-box">
+      <div class="actor-icon">👤</div>
+      <div class="actor-name">管理员</div>
+      <div class="actor-desc">全部权限</div>
+    </div>
+    <div class="actor-box" style="border-color:#7c3aed;background:#f5f3ff">
+      <div class="actor-icon">🧑‍💼</div>
+      <div class="actor-name" style="color:#7c3aed">挂号员</div>
+      <div class="actor-desc">挂号+查看</div>
+    </div>
+    <div class="actor-box" style="border-color:#dc2626;background:#fef2f2">
+      <div class="actor-icon">👨‍⚕️</div>
+      <div class="actor-name" style="color:#dc2626">医生</div>
+      <div class="actor-desc">看诊+状态更新</div>
+    </div>
+  </div>
+  <div class="system-border">
+    <div class="system-title">🏥 医院门诊挂号管理系统</div>
+    <div class="row">
+      <div class="use-case-box">🔐<br><span class="use-case-name">用户登录</span></div>
+      <div class="use-case-box">📊<br><span class="use-case-name">仪表盘</span></div>
+      <div class="use-case-box">🏥<br><span class="use-case-name">科室管理</span></div>
+      <div class="use-case-box">👨‍⚕️<br><span class="use-case-name">医生管理</span></div>
+      <div class="use-case-box">📋<br><span class="use-case-name">挂号管理</span></div>
+      <div class="use-case-box">👥<br><span class="use-case-name">用户管理</span></div>
+      <div class="use-case-box">📈<br><span class="use-case-name">数据报表</span></div>
+    </div>
+  </div>
+</div>
+</div>
+</body></html>

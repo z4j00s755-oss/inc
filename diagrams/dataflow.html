@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head><meta charset="UTF-8"><title>数据流图</title><style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Arial,sans-serif;background:#fff;display:flex;justify-content:center;align-items:center;min-height:100vh}
+.diagram{width:850px;padding:40px}
+.title{text-align:center;font-size:18px;font-weight:bold;margin-bottom:30px;color:#333}
+.flow{display:flex;flex-direction:column;gap:20px;align-items:center}
+.entity{border:2px solid #4f46e5;border-radius:10px;padding:12px 24px;background:#eef2ff;font-weight:bold;color:#4f46e5;font-size:14px}
+.process{border:2px solid #059669;border-radius:10px;padding:12px 24px;background:#ecfdf5;font-size:14px;color:#059669}
+.datastore{border:2px solid #d97706;border-radius:4px;padding:12px 24px;background:#fffbeb;font-size:14px;color:#d97706}
+.row-flex{display:flex;gap:30px;align-items:center;flex-wrap:wrap;justify-content:center}
+.arrow-down{font-size:24px;color:#999}
+.arrow-right{font-size:20px;color:#999}
+.label{font-size:11px;color:#666;text-align:center;margin-top:4px}
+</style></head>
+<body>
+<div class="diagram">
+<div class="title">图3-2 系统顶层数据流图</div>
+
+<div class="flow">
+
+<div class="row-flex" style="gap:60px">
+  <div style="text-align:center">
+    <div class="entity">👤 挂号员</div>
+    <div class="label">外部实体</div>
+  </div>
+  <div style="text-align:center">
+    <div class="entity">👨‍⚕️ 医生</div>
+    <div class="label">外部实体</div>
+  </div>
+  <div style="text-align:center">
+    <div class="entity">🛡️ 管理员</div>
+    <div class="label">外部实体</div>
+  </div>
+</div>
+
+<div class="arrow-down">▼ 登录认证 / 业务请求 ▼</div>
+
+<div style="text-align:center">
+  <div class="process" style="padding:18px 40px;font-size:16px">
+    🏥 医院门诊挂号管理系统<br>
+    <span style="font-size:11px;color:#666">（用户认证 → 权限校验 → 业务处理 → 数据持久化）</span>
+  </div>
+  <div class="label">处理中心（Spring Boot）</div>
+</div>
+
+<div style="display:flex;gap:40px;margin-top:10px">
+  <div style="text-align:center">
+    <div class="arrow-down">▼</div>
+    <div class="datastore">🗄️ MySQL 数据库<br><span style="font-size:11px">dept / doctor / register<br>user / role</span></div>
+    <div class="label">数据存储</div>
+  </div>
+  <div style="text-align:center">
+    <div class="arrow-down">▼</div>
+    <div class="datastore" style="border-color:#dc2626;background:#fef2f2;color:#dc2626">⚡ Redis 缓存<br><span style="font-size:11px">科室列表 / 医生查询<br>挂号统计</span></div>
+    <div class="label">缓存中间件</div>
+  </div>
+</div>
+
+<div class="arrow-down" style="margin-top:20px">▼ 返回结果 / 页面渲染 ▼</div>
+<div class="row-flex">
+  <div class="entity">📄 Thymeleaf 页面</div>
+  <div class="entity">📊 ECharts JSON</div>
+</div>
+
+</div>
+</div>
+</body></html>

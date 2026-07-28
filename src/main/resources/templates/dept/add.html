@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{commons::head('新增科室')}"></head>
+<body>
+
+<div th:replace="~{commons::topbar}"></div>
+<div th:replace="~{commons::sidebar('dept')}"></div>
+
+<main role="main" class="main-content">
+    <h4 class="page-title"><span class="bar"></span> 新增科室</h4>
+
+    <form th:action="@{/dept/add}" method="post" class="card p-4 reveal" style="max-width:600px;">
+        <div class="row g-3">
+            <div class="col-12">
+                <label class="form-label">科室名称</label>
+                <input name="name" class="form-control" required placeholder="如：内科"/>
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">所在位置</label>
+                <input name="location" class="form-control" placeholder="如：门诊楼2层A区"/>
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">科室电话</label>
+                <input name="phone" class="form-control" placeholder="如：010-11111101"/>
+            </div>
+        </div>
+        <div class="mt-4">
+            <button type="submit" class="btn btn-primary"><i class="bi bi-check-lg me-1"></i>保存</button>
+            <a class="btn btn-link text-decoration-none" th:href="@{/dept/list}">取消</a>
+        </div>
+    </form>
+</main>
+
+<th:block th:replace="~{commons::scripts}"></th:block>
+</body>
+</html>

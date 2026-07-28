@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{commons::head('新建挂号')}"></head>
+<body>
+
+<div th:replace="~{commons::topbar}"></div>
+<div th:replace="~{commons::sidebar('reg')}"></div>
+
+<main role="main" class="main-content">
+    <h4 class="page-title"><span class="bar"></span> 新建挂号</h4>
+
+    <form th:action="@{/reg/add}" method="post" class="card p-4 reveal" style="max-width:780px;">
+        <div class="row g-3">
+            <!-- 科室选择 -->
+            <div class="col-md-6">
+                <label class="form-label">挂号科室 <span class="text-danger">*</span></label>
+                <select id="deptSelect" name="deptId" class="form-select" required onchange="loadDoctors()">
+                    <option value="">请选择科室</option>
+                    <option th:each="d : ${deptList}" th:value="${d.id}" th:text="${d.name}"></option>
+                </select>
+            </div>
+            <!-- 医生选择（AJAX 联动） -->
+            <div class="col-md-6">
+                <label class="form-label">挂号医生 <span class="text-danger">*</span></label>
+                <select id="doctorSelect" name="doctorId" class="form-select" required>
+                    <option value="">请先选择科室</option>
+                </select>
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">患者姓名 <span class="text-danger">*</span></label>
+                <input name="patientName" class="form-control" required placeholder="如：王建国"/>
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">患者电话 <span class="text-danger">*</span></label>
+                <input name="patientPhone" class="form-control" required placeholder="如：13800000001"/>
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">身份证号</label>
+                <input name="patientIdCard" class="form-control" placeholder="18位身份证号"/>
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">挂号费</label>
+                <input type="number" step="0.01" name="fee" class="form-control" value="15.00"/>
+            </div>
+            <div class="col-12">
+                <label class="form-label">症状简述</label>
+                <textarea name="remark" class="form-control" rows="2" placeholder="如：胸闷气短一周"></textarea>
+            </div>
+            <!-- 排队序号和状态由后端自动计算 -->
+        </div>
+        <div class="mt-4">
+            <button type="submit" class="btn btn-primary"><i class="bi bi-check-lg me-1"></i>提交挂号</button>
+            <a class="btn btn-link text-decoration-none" th:href="@{/reg/list}">取消</a>
+        </div>
+    </form>
+</main>
+
+<th:block th:replace="~{commons::scripts}"></th:block>
+<script>
+function loadDoctors() {
+    var deptId = document.getElementById('deptSelect').value;
+    var doctorSelect = document.getElementById('doctorSelect');
+    doctorSelect.innerHTML = '<option value="">加载中...</option>';
+    if (!deptId) {
+        doctorSelect.innerHTML = '<option value="">请先选择科室</option>';
+        return;
+    }
+    $.get('/reg/getDoctors/' + deptId, function(data) {
+        doctorSelect.innerHTML = '<option value="">请选择医生</option>';
+        data.forEach(function(d) {
+            doctorSelect.innerHTML += '<option value="' + d.id + '">' + d.name + '（' + d.title + '）</option>';
+        });
+        if (data.length === 0) {
+            doctorSelect.innerHTML = '<option value="">该科室暂无医生</option>';
+        }
+    }).fail(function() {
+        doctorSelect.innerHTML = '<option value="">加载失败</option>';
+    });
+}
+</script>
+</body>
+</html>

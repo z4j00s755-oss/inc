@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:shiro="http://shiro.apache.org">
+
+<!-- ===== head 片段:title 为页面标题 ===== -->
+<head th:fragment="head(title)" th:with="title=${title}">
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <title th:text="${title} + ' · 医院门诊挂号管理系统'">医院门诊挂号管理系统</title>
+    <link rel="stylesheet" th:href="@{/webjars/bootstrap/5.3.3/css/bootstrap.min.css}"/>
+    <link rel="stylesheet" th:href="@{/webjars/bootstrap-icons/1.11.3/font/bootstrap-icons.css}"/>
+    <link rel="stylesheet" th:href="@{/css/style.css}"/>
+</head>
+
+<body>
+
+<!-- ===== 顶栏 ===== -->
+<header th:fragment="topbar" class="topbar">
+    <div class="brand">
+        <span class="logo-dot"></span>
+        <i class="bi bi-heart-pulse-fill"></i> 医院门诊挂号管理系统
+    </div>
+    <div class="topbar-right">
+        <span class="user-chip">
+            <span class="avatar"><i class="bi bi-person-circle"></i></span>
+            欢迎,<shiro:principal property="name"/>
+        </span>
+        <a class="btn-logout" th:href="@{/user/logout}"><i class="bi bi-box-arrow-right"></i> 退出</a>
+    </div>
+</header>
+
+<!-- ===== 侧栏:active 控制高亮,shiro:hasPermission 控制菜单显隐 ===== -->
+<nav th:fragment="sidebar(active)" class="sidebar">
+    <div class="menu-title">主菜单</div>
+    <a class="menu-item" th:classappend="${active == 'dashboard'} ? 'active' : ''"
+       th:href="@{/user/dashboard}">
+        <i class="bi bi-speedometer2"></i> 仪表盘
+    </a>
+    <a class="menu-item" th:classappend="${active == 'dept'} ? 'active' : ''"
+       shiro:hasPermission="dept:list" th:href="@{/dept/list}">
+        <i class="bi bi-diagram-3-fill"></i> 科室管理
+    </a>
+    <a class="menu-item" th:classappend="${active == 'doctor'} ? 'active' : ''"
+       shiro:hasPermission="doctor:list" th:href="@{/doctor/list}">
+        <i class="bi bi-heart-pulse-fill"></i> 医生管理
+    </a>
+    <a class="menu-item" th:classappend="${active == 'reg'} ? 'active' : ''"
+       shiro:hasPermission="reg:list" th:href="@{/reg/list}">
+        <i class="bi bi-calendar-check-fill"></i> 挂号管理
+    </a>
+    <a class="menu-item" th:classappend="${active == 'user'} ? 'active' : ''"
+       shiro:hasPermission="user:list" th:href="@{/user/list}">
+        <i class="bi bi-people-fill"></i> 用户管理
+    </a>
+    <a class="menu-item" th:classappend="${active == 'report'} ? 'active' : ''"
+       shiro:hasPermission="reg:list" th:href="@{/report/page}">
+        <i class="bi bi-bar-chart-fill"></i> 数据报表
+    </a>
+</nav>
+
+<!-- ===== 底部脚本 ===== -->
+<th:block th:fragment="scripts">
+    <script th:src="@{/webjars/jquery/3.7.1/jquery.min.js}"></script>
+    <script th:src="@{/webjars/bootstrap/5.3.3/js/bootstrap.bundle.min.js}"></script>
+    <script th:src="@{/js/common.js}"></script>
+</th:block>
+
+</body>
+</html>

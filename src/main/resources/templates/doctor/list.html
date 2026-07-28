@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:shiro="http://shiro.apache.org">
+<head th:replace="~{commons::head('医生管理')}"></head>
+<body>
+
+<div th:replace="~{commons::topbar}"></div>
+<div th:replace="~{commons::sidebar('doctor')}"></div>
+
+<main role="main" class="main-content">
+    <h4 class="page-title"><span class="bar"></span> 医生管理</h4>
+
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <div class="d-flex gap-2">
+            <a shiro:hasPermission="doctor:toAdd" class="btn btn-primary"
+               th:href="@{/doctor/toAdd}">
+                <i class="bi bi-plus-lg me-1"></i> 新增医生
+            </a>
+            <select class="form-select w-auto" onchange="location.href='?deptId='+this.value">
+                <option value="">全部科室</option>
+                <option th:each="d : ${deptList}" th:value="${d.id}"
+                        th:text="${d.name}"
+                        th:selected="${deptId != null && deptId == d.id}"></option>
+            </select>
+        </div>
+        <span class="text-muted small">共 <strong th:text="${pageInfo.totalElements}">0</strong> 条</span>
+    </div>
+
+    <div class="card table-card reveal">
+        <div class="table-responsive">
+            <table class="table align-middle">
+                <thead>
+                <tr>
+                    <th>医生</th>
+                    <th>科室</th>
+                    <th>职称</th>
+                    <th>专长</th>
+                    <th>出诊安排</th>
+                    <th>限号</th>
+                    <th class="text-end">操作</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="d : ${pageInfo.content}">
+                    <td>
+                        <div class="d-flex align-items-center gap-2">
+                            <img th:src="${d.avatar != null ? d.avatar : ''}"
+                                 th:if="${d.avatar != null}"
+                                 class="avatar-sm rounded-circle" style="width:32px;height:32px;object-fit:cover"/>
+                            <span th:if="${d.avatar == null}"
+                                  class="avatar-sm" th:text="${d.name != null ? #strings.substring(d.name,0,1) : '?'}">张</span>
+                            <span th:text="${d.name}">姓名</span>
+                        </div>
+                    </td>
+                    <td><span class="tag tag-primary" th:text="${d.dept != null ? d.dept.name : '—'}">科室</span></td>
+                    <td><span class="tag tag-success" th:text="${d.title}">职称</span></td>
+                    <td th:text="${d.specialty}" style="max-width:180px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">--</td>
+                    <td th:text="${d.schedule}">--</td>
+                    <td th:text="${d.maxPatients}">30</td>
+                    <td class="text-end text-nowrap">
+                        <a shiro:hasPermission="doctor:toEdit" class="btn-light-action"
+                           th:href="@{|/doctor/toEdit/${d.id}|}" title="编辑">
+                            <i class="bi bi-pencil"></i>
+                        </a>
+                        <a shiro:hasPermission="doctor:delete" class="btn-light-action danger"
+                           data-confirm="确定删除该医生吗？"
+                           th:data-href="@{|/doctor/delete/${d.id}|}" title="删除">
+                            <i class="bi bi-trash"></i>
+                        </a>
+                    </td>
+                </tr>
+                <tr th:if="${pageInfo.content.isEmpty()}">
+                    <td colspan="7" class="text-center text-muted py-5">
+                        <i class="bi bi-inbox fs-1 d-block mb-2 opacity-50"></i>暂无医生数据
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- 分页 -->
+    <nav th:if="${pageInfo.totalPages > 1}" class="mt-4">
+        <ul class="pagination justify-content-center">
+            <li class="page-item" th:classappend="${pageInfo.first} ? 'disabled'">
+                <a class="page-link" th:href="@{/doctor/list(pageNum=${pageInfo.number}, deptId=${deptId})}">
+                    <i class="bi bi-chevron-left"></i>
+                </a>
+            </li>
+            <li class="page-item" th:each="i : ${#numbers.sequence(1, pageInfo.totalPages)}"
+                th:classappend="${i == pageInfo.number + 1} ? 'active'">
+                <a class="page-link" th:href="@{/doctor/list(pageNum=${i}, deptId=${deptId})}" th:text="${i}">1</a>
+            </li>
+            <li class="page-item" th:classappend="${pageInfo.last} ? 'disabled'">
+                <a class="page-link" th:href="@{/doctor/list(pageNum=${pageInfo.number + 2}, deptId=${deptId})}">
+                    <i class="bi bi-chevron-right"></i>
+                </a>
+            </li>
+        </ul>
+    </nav>
+</main>
+
+<th:block th:replace="~{commons::scripts}"></th:block>
+</body>
+</html>

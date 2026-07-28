@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{commons::head('新增医生')}"></head>
+<body>
+
+<div th:replace="~{commons::topbar}"></div>
+<div th:replace="~{commons::sidebar('doctor')}"></div>
+
+<main role="main" class="main-content">
+    <h4 class="page-title"><span class="bar"></span> 新增医生</h4>
+
+    <form th:action="@{/doctor/add}" method="post" enctype="multipart/form-data" class="card p-4 reveal" style="max-width:780px;">
+        <div class="row g-3">
+            <div class="col-md-6">
+                <label class="form-label">医生姓名</label>
+                <input name="name" class="form-control" required placeholder="如：张伟民"/>
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">职称</label>
+                <select name="title" class="form-select">
+                    <option value="主任医师">主任医师</option>
+                    <option value="副主任医师">副主任医师</option>
+                    <option value="主治医师" selected>主治医师</option>
+                    <option value="住院医师">住院医师</option>
+                </select>
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">所属科室</label>
+                <select name="deptId" class="form-select" required>
+                    <option value="">请选择科室</option>
+                    <option th:each="d : ${deptList}" th:value="${d.id}" th:text="${d.name}"></option>
+                </select>
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">联系电话</label>
+                <input name="phone" class="form-control" placeholder="如：13900001001"/>
+            </div>
+            <div class="col-12">
+                <label class="form-label">专长描述</label>
+                <textarea name="specialty" class="form-control" rows="2" placeholder="如：心内科疾病诊治，高血压、冠心病"></textarea>
+            </div>
+            <div class="col-12">
+                <label class="form-label">出诊安排</label>
+                <input name="schedule" class="form-control" placeholder="如：周一全天 周三上午 周五全天"/>
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">每日最大接诊量</label>
+                <input type="number" name="maxPatients" class="form-control" value="30" min="1" max="100"/>
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">头像上传</label>
+                <input type="file" name="avatarFile" class="form-control" accept="image/*"/>
+            </div>
+        </div>
+        <div class="mt-4">
+            <button type="submit" class="btn btn-primary"><i class="bi bi-check-lg me-1"></i>保存</button>
+            <a class="btn btn-link text-decoration-none" th:href="@{/doctor/list}">取消</a>
+        </div>
+    </form>
+</main>
+
+<th:block th:replace="~{commons::scripts}"></th:block>
+</body>
+</html>
