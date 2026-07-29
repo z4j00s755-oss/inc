@@ -46,8 +46,17 @@ public class UserServiceImpl implements UserService {
     @Override
     @Transactional
     public void update(User user) {
-        user.setUpdatetime(LocalDateTime.now());
-        userRepository.save(user);
+        User existing = userRepository.findById(user.getId()).orElse(null);
+        if (existing == null) return;
+        existing.setName(user.getName());
+        existing.setPassword(user.getPassword());
+        existing.setRealName(user.getRealName());
+        existing.setPhone(user.getPhone());
+        existing.setSex(user.getSex());
+        existing.setRoleId(user.getRoleId());
+        existing.setDeptId(user.getDeptId());
+        existing.setUpdatetime(LocalDateTime.now());
+        userRepository.save(existing);
     }
 
     @Override

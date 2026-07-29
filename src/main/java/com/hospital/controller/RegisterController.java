@@ -95,12 +95,11 @@ public class RegisterController {
 
     @RequestMapping("/add")
     public String add(Register register) {
-        try {
-            registerService.create(register);
-        } catch (RuntimeException e) {
-            // 异常信息由全局异常处理
-            throw e;
+        Object principal = SecurityUtils.getSubject().getPrincipal();
+        if (principal instanceof User) {
+            register.setOperatorId(((User) principal).getId());
         }
+        registerService.create(register);
         return "redirect:/reg/list";
     }
 

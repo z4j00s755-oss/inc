@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{commons::head('系统错误')}"></head>
+<body class="unauth-page">
+    <div>
+        <div class="code">500</div>
+        <h3 class="mt-2" style="font-weight:700;">系统错误</h3>
+        <p class="text-secondary mb-2">抱歉,操作过程中出现异常</p>
+        <p class="text-danger small mb-4" th:if="${msg}" th:text="${msg}"></p>
+        <a class="btn btn-primary" th:href="@{/user/dashboard}">
+            <i class="bi bi-house-door me-1"></i> 返回首页
+        </a>
+    </div>
+</body>
+</html>

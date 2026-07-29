@@ -196,15 +196,13 @@ a { text-decoration: none; transition: color var(--transition); }
     opacity: .08;
 }
 .stat-card .stat-value {
-    font-size: 2rem; font-weight: 800; line-height: 1;
-    background: linear-gradient(90deg, var(--primary), var(--primary-light));
-    -webkit-background-clip: text; background-clip: text;
-    -webkit-text-fill-color: transparent;
+    font-size: 2.4rem; font-weight: 800; line-height: 1.1;
+    color: var(--primary);
 }
 .stat-card.green { border-left-color: var(--success); }
-.stat-card.green .stat-value { background: linear-gradient(90deg, #059669, #10b981); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+.stat-card.green .stat-value { color: var(--success); }
 .stat-card.orange { border-left-color: var(--warning); }
-.stat-card.orange .stat-value { background: linear-gradient(90deg, #d97706, #f59e0b); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+.stat-card.orange .stat-value { color: var(--warning); }
 
 /* 滚动入场 */
 .reveal { opacity: 0; transform: translateY(24px); transition: opacity .6s ease, transform .6s cubic-bezier(.4, 0, .2, 1); }

@@ -46,8 +46,13 @@ public class DeptServiceImpl implements DeptService {
     @Transactional
     @CacheEvict(value = "dept:list", allEntries = true)
     public void update(Dept dept) {
-        dept.setUpdatetime(LocalDateTime.now());
-        deptRepository.save(dept);
+        Dept existing = deptRepository.findById(dept.getId()).orElse(null);
+        if (existing == null) return;
+        existing.setName(dept.getName());
+        existing.setLocation(dept.getLocation());
+        existing.setPhone(dept.getPhone());
+        existing.setUpdatetime(LocalDateTime.now());
+        deptRepository.save(existing);
     }
 
     @Override

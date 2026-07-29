@@ -74,8 +74,21 @@ public class RegisterServiceImpl implements RegisterService {
     @Override
     @Transactional
     public void update(Register register) {
-        register.setUpdatetime(LocalDateTime.now());
-        registerRepository.save(register);
+        Register existing = registerRepository.findById(register.getId()).orElse(null);
+        if (existing == null) return;
+        existing.setPatientName(register.getPatientName());
+        existing.setPatientPhone(register.getPatientPhone());
+        existing.setPatientIdCard(register.getPatientIdCard());
+        existing.setDeptId(register.getDeptId());
+        existing.setDoctorId(register.getDoctorId());
+        existing.setRegisterTime(register.getRegisterTime());
+        existing.setSequenceNo(register.getSequenceNo());
+        existing.setStatus(register.getStatus());
+        existing.setFee(register.getFee());
+        existing.setRemark(register.getRemark());
+        existing.setOperatorId(register.getOperatorId());
+        existing.setUpdatetime(LocalDateTime.now());
+        registerRepository.save(existing);
     }
 
     @Override
@@ -101,10 +114,10 @@ public class RegisterServiceImpl implements RegisterService {
                 throw new RuntimeException("挂号员只能取消待就诊的挂号");
             }
         } else if (operatorRoleId == 3) {
-            // 医生：只能操作分配给自己的挂号
-            if (!register.getDoctorId().equals(operator.getDeptId())) {
-                // 医生的 role_id=3，但 dept_id 存的是科室id；这里用 doctor 对应关系校验
-                // 简化处理：检查当前用户的科室对应的医生
+            // 医生：只能操作分配给自己的挂号（通过 realName 匹配 doctor.name 建立映射）
+            Doctor selfDoctor = doctorRepository.findByName(operator.getRealName());
+            if (selfDoctor == null || !selfDoctor.getId().equals(register.getDoctorId())) {
+                throw new RuntimeException("医生只能操作分配给自己的挂号");
             }
             // 状态流转：0→1→2
             if (currentStatus == 0 && newStatus == 1) {
@@ -165,8 +178,10 @@ public class RegisterServiceImpl implements RegisterService {
         List<Map<String, Object>> result = new ArrayList<>();
         String[] statusNames = {"待就诊", "就诊中", "已完成", "已取消"};
         for (Object[] row : rows) {
-            Map<String, Object> item = new LinkedHashMap<>();
+            if (row[0] == null) continue;
             int status = ((Number) row[0]).intValue();
+            if (status < 0 || status >= statusNames.length) continue;
+            Map<String, Object> item = new LinkedHashMap<>();
             item.put("name", statusNames[status]);
             item.put("value", row[1]);
             result.add(item);

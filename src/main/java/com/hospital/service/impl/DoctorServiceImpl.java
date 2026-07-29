@@ -51,8 +51,20 @@ public class DoctorServiceImpl implements DoctorService {
     @Transactional
     @CacheEvict(value = "doctor:byDept", allEntries = true)
     public void update(Doctor doctor) {
-        doctor.setUpdatetime(LocalDateTime.now());
-        doctorRepository.save(doctor);
+        Doctor existing = doctorRepository.findById(doctor.getId()).orElse(null);
+        if (existing == null) return;
+        existing.setName(doctor.getName());
+        existing.setTitle(doctor.getTitle());
+        existing.setSpecialty(doctor.getSpecialty());
+        existing.setDeptId(doctor.getDeptId());
+        existing.setPhone(doctor.getPhone());
+        existing.setSchedule(doctor.getSchedule());
+        existing.setMaxPatients(doctor.getMaxPatients());
+        if (doctor.getAvatar() != null) {
+            existing.setAvatar(doctor.getAvatar());
+        }
+        existing.setUpdatetime(LocalDateTime.now());
+        doctorRepository.save(existing);
     }
 
     @Override
