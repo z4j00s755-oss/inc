@@ -6,7 +6,6 @@ import com.hospital.pojo.User;
 import com.hospital.service.DeptService;
 import com.hospital.service.DoctorService;
 import com.hospital.service.RegisterService;
-import com.hospital.service.UserService;
 import com.hospital.util.PageUtil;
 import org.apache.shiro.SecurityUtils;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -38,8 +37,6 @@ public class RegisterController {
     private DeptService deptService;
     @Autowired
     private DoctorService doctorService;
-    @Autowired
-    private UserService userService;
 
     @RequestMapping("/list")
     public String list(Model model,
@@ -128,11 +125,7 @@ public class RegisterController {
         if (operator == null) {
             return "redirect:/user/toLogin";
         }
-        try {
-            registerService.updateStatus(id, newStatus, operator);
-        } catch (RuntimeException e) {
-            throw e;
-        }
+        registerService.updateStatus(id, newStatus, operator);
         return "redirect:/reg/list";
     }
 

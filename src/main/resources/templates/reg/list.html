@@ -48,8 +48,8 @@
                 </tr>
                 </thead>
                 <tbody>
-                <tr th:each="r : ${pageInfo.content}">
-                    <td th:text="${r.sequenceNo}">1</td>
+                <tr th:each="r,iter : ${pageInfo.content}">
+                    <td th:text="${iter.count}">1</td>
                     <td>
                         <span th:text="${r.patientName}">患者</span>
                         <small class="d-block text-muted" th:text="${r.patientPhone}"></small>

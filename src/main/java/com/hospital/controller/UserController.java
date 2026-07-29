@@ -1,7 +1,6 @@
 package com.hospital.controller;
 
 import com.hospital.pojo.Dept;
-import com.hospital.pojo.Role;
 import com.hospital.pojo.User;
 import com.hospital.service.DeptService;
 import com.hospital.service.DoctorService;
@@ -24,7 +23,6 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 
-import javax.servlet.http.HttpSession;
 import java.util.List;
 
 /**
@@ -82,7 +80,6 @@ public class UserController {
     /** 仪表盘 */
     @RequestMapping("/dashboard")
     public String dashboard(Model model) {
-        model.addAttribute("regCount", registerService.count());
         model.addAttribute("doctorCount", doctorService.count());
         model.addAttribute("deptCount", deptService.count());
         model.addAttribute("todayCount", registerService.countToday());

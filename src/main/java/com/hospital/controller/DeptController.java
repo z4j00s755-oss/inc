@@ -7,7 +7,6 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestParam;
 
 /**
  * 科室控制器 —— 科室 CRUD.
@@ -20,10 +19,8 @@ public class DeptController {
     private DeptService deptService;
 
     @RequestMapping("/list")
-    public String list(Model model,
-                       @RequestParam(value = "keyword", required = false) String keyword) {
+    public String list(Model model) {
         model.addAttribute("depList", deptService.getDeptList());
-        model.addAttribute("keyword", keyword);
         return "dept/list";
     }
 

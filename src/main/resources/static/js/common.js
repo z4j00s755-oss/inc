@@ -35,18 +35,6 @@ $(function () {
         $('.reveal').addClass('in-view');
     }
 
-    // ---- 3. 数字 CountUp ----
-    $('.count-up').each(function () {
-        const $el = $(this);
-        const target = parseInt($el.data('target'), 10) || 0;
-        $({ n: 0 }).animate({ n: target }, {
-            duration: 1100,
-            easing: 'swing',
-            step: function () { $el.text(Math.floor(this.n)); },
-            complete: function () { $el.text(target); }
-        });
-    });
-
     // ---- 4. Toast 通知 ----
     // 用法:AppToast.show('保存成功', 'success');
     window.AppToast = {
