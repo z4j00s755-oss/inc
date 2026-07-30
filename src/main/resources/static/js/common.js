@@ -4,28 +4,17 @@
    ============================================================ */
 $(function () {
 
-    // ---- 1. 按钮 / 菜单 涟漪效果 ----
-    $(document).on('click', '.btn, .menu-item', function (e) {
-        const $btn = $(this);
-        if ($btn.find('.ripple-circle').length) return;
-        const offset = $btn.offset();
-        const x = e.pageX - offset.left;
-        const y = e.pageY - offset.top;
-        const size = Math.max($btn.outerWidth(), $btn.outerHeight());
-        const $ripple = $('<span class="ripple-circle"></span>').css({
-            width: size, height: size, left: x - size / 2, top: y - size / 2
-        });
-        $btn.append($ripple);
-        setTimeout(() => $ripple.remove(), 600);
-    });
+    // ---- 1. 按钮 / 菜单 涟漪效果 (已移除) ----
+    // WebView 中每次点击动态创建 DOM + 触发动画会导致交互卡顿, 已禁用
 
     // ---- 2. 滚动入场(IntersectionObserver)----
     const reveals = document.querySelectorAll('.reveal');
     if ('IntersectionObserver' in window && reveals.length) {
         const io = new IntersectionObserver((entries) => {
-            entries.forEach((entry, i) => {
+            entries.forEach((entry) => {
                 if (entry.isIntersecting) {
-                    setTimeout(() => entry.target.classList.add('in-view'), i * 60);
+                    // 移除 setTimeout 延迟: 依次触发动画会延长整体渲染时间, 立即显示
+                    entry.target.classList.add('in-view');
                     io.unobserve(entry.target);
                 }
             });

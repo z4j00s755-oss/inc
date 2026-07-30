@@ -23,6 +23,10 @@ public class DesktopApp extends Application {
     @Override
     public void start(Stage stage) {
         WebView webView = new WebView();
+        // 启用缓存, 减少页面导航时的重复资源加载
+        webView.setCache(true);
+        // 限制字体平滑, 提升 WebView 渲染性能
+        webView.setFontScale(1.0);
         WebEngine engine = webView.getEngine();
         engine.setJavaScriptEnabled(true);
 

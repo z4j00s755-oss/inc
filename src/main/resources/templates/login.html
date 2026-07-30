@@ -3,10 +3,7 @@
 <head th:replace="~{commons::head('登录')}"></head>
 <body class="login-page">
 
-    <div class="shape"></div>
-    <div class="shape"></div>
-    <div class="shape"></div>
-    <div class="shape"></div>
+    <!-- 装饰性 shape 已移除: WebView 为每个绝对定位元素维护合成层, 加重首次渲染负担 -->
 
     <div class="login-card">
         <div class="login-icon"><i class="bi bi-heart-pulse-fill"></i></div>
@@ -22,7 +19,7 @@
             <div class="input-group mb-3">
                 <span class="input-group-text"><i class="bi bi-person"></i></span>
                 <input type="text" name="name" class="form-control" placeholder="用户名"
-                       th:value="${name}" required autofocus/>
+                       th:value="${name}" required/>
             </div>
 
             <div class="input-group mb-4">

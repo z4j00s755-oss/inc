@@ -29,3 +29,8 @@ node_modules/
 
 ### Maven ###
 .mvn/wrapper/maven-wrapper.jar
+
+### 打包临时文件 ###
+cp.txt
+target_old_to_delete/
+dist/

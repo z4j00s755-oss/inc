@@ -22,7 +22,8 @@
     --shadow-md: 0 6px 20px rgba(15, 23, 42, .10);
     --shadow-lg: 0 14px 40px rgba(15, 23, 42, .16);
     --radius: 14px;
-    --transition: .28s cubic-bezier(.4, 0, .2, 1);
+    /* transition 简化: cubic-bezier 在 WebView 中计算开销大, 改用更短的 ease */
+    --transition: .18s ease;
 }
 
 * { box-sizing: border-box; }
@@ -45,7 +46,8 @@ a { text-decoration: none; transition: color var(--transition); }
     top: 0;
     z-index: 1030;
     height: 62px;
-    background: linear-gradient(90deg, var(--primary) 0%, var(--primary-light) 100%);
+    /* WebView 中 sticky + linear-gradient 会每帧重新合成渐变导致滚动卡顿, 改纯色 */
+    background: var(--primary);
     color: #fff;
     display: flex;
     align-items: center;
@@ -65,7 +67,7 @@ a { text-decoration: none; transition: color var(--transition); }
     width: 12px; height: 12px; border-radius: 50%;
     background: #fff;
     box-shadow: 0 0 0 4px rgba(255, 255, 255, .25);
-    animation: pulse 2s infinite;
+    /* 移除 pulse 无限动画: 顶栏在所有页面持续运行, 无限动画会持续触发重绘 */
 }
 .topbar .topbar-right {
     margin-left: auto;
@@ -77,16 +79,17 @@ a { text-decoration: none; transition: color var(--transition); }
     display: flex;
     align-items: center;
     gap: .5rem;
-    background: rgba(255, 255, 255, .15);
+    background: rgba(255, 255, 255, .18);
     padding: .35rem .9rem;
     border-radius: 30px;
-    backdrop-filter: blur(4px);
-    animation: fadeIn .6s .2s both;
+    /* 移除 backdrop-filter, 用稍高透明度保证可读性 */
+    /* 移除 fadeIn 动画: 每次页面加载都触发, WebView 中导航频繁时累加 */
 }
 .topbar .user-chip .avatar {
     width: 30px; height: 30px;
     border-radius: 50%;
-    background: linear-gradient(135deg, #fbbf24, #f59e0b);
+    /* 渐变改纯色: avatar 在 sticky 顶栏内, 渐变会随滚动重新合成 */
+    background: #f59e0b;
     display: flex; align-items: center; justify-content: center;
     font-weight: 700; color: #fff; font-size: .85rem;
 }
@@ -98,7 +101,7 @@ a { text-decoration: none; transition: color var(--transition); }
     padding: .4rem .9rem;
     transition: var(--transition);
 }
-.btn-logout:hover { background: rgba(255, 255, 255, .28); transform: translateY(-1px); }
+.btn-logout:hover { background: rgba(255, 255, 255, .28); }
 
 /* 侧栏 */
 .sidebar {
@@ -136,11 +139,12 @@ a { text-decoration: none; transition: color var(--transition); }
 .sidebar a.menu-item:hover {
     background: var(--sidebar-bg-hover);
     color: #fff;
-    transform: translateX(6px);
+    /* 移除 transform: translateX, WebView 中触发合成层重绘 */
 }
 .sidebar a.menu-item:hover i { transform: scale(1.2) rotate(-6deg); }
 .sidebar a.menu-item.active {
-    background: linear-gradient(90deg, var(--primary), var(--primary-light));
+    /* 渐变改纯色, 避免 fixed 侧栏配合渐变在滚动时重新合成 */
+    background: var(--primary);
     color: #fff;
     box-shadow: 0 6px 18px rgba(79, 70, 229, .45);
 }
@@ -158,7 +162,7 @@ a { text-decoration: none; transition: color var(--transition); }
 .main-content {
     margin-left: 230px;
     padding: 1.75rem 2rem 3rem;
-    animation: fadeUp .5s .1s both;
+    /* 移除 fadeUp 入场动画: 每个页面加载都运行, WebView 持续重绘整个内容区(含表格/分页)导致卡顿 */
 }
 .page-title {
     font-weight: 700;
@@ -181,8 +185,8 @@ a { text-decoration: none; transition: color var(--transition); }
     transition: var(--transition);
 }
 .card.hover-lift:hover {
-    transform: translateY(-6px);
-    box-shadow: var(--shadow-lg);
+    /* 移除 transform 位移和放大阴影, WebView 中 hover 触发合成+重绘卡顿 */
+    box-shadow: var(--shadow-md);
 }
 .stat-card {
     border-left: 5px solid var(--primary);
@@ -205,8 +209,9 @@ a { text-decoration: none; transition: color var(--transition); }
 .stat-card.orange .stat-value { color: var(--warning); }
 
 /* 滚动入场 */
-.reveal { opacity: 0; transform: translateY(24px); transition: opacity .6s ease, transform .6s cubic-bezier(.4, 0, .2, 1); }
-.reveal.in-view { opacity: 1; transform: translateY(0); }
+/* reveal 简化: 移除 transform 位移和 cubic-bezier, 仅保留短时间 opacity 淡入 */
+.reveal { opacity: 0; transition: opacity .25s ease; }
+.reveal.in-view { opacity: 1; }
 
 /* ===================== 表格 ===================== */
 .table-card .table { margin: 0; }
@@ -226,7 +231,8 @@ a { text-decoration: none; transition: color var(--transition); }
     border-bottom: 1px solid #eef2f7;
 }
 .table tbody tr { transition: background var(--transition); }
-.table tbody tr:hover { background: linear-gradient(90deg, rgba(79, 70, 229, .06), rgba(99, 102, 241, .02)); }
+/* hover 渐变改纯色: 渐变在表格行滚动时持续重新合成 */
+.table tbody tr:hover { background: rgba(79, 70, 229, .06); }
 .avatar-sm {
     width: 38px; height: 38px; border-radius: 50%;
     background: linear-gradient(135deg, var(--primary), var(--primary-light));
@@ -246,18 +252,19 @@ a { text-decoration: none; transition: color var(--transition); }
 
 /* ===================== 按钮 + 涟漪 ===================== */
 .btn { border-radius: 10px; font-weight: 500; transition: var(--transition); position: relative; overflow: hidden; }
-.btn-primary { background: linear-gradient(90deg, var(--primary), var(--primary-light)); border: none; }
-.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(79, 70, 229, .35); }
-.btn-success { background: linear-gradient(90deg, #059669, #10b981); border: none; }
-.btn-warning { background: linear-gradient(90deg, #d97706, #f59e0b); border: none; color: #fff; }
-.btn-danger { background: linear-gradient(90deg, #dc2626, #ef4444); border: none; }
-.btn-danger:hover { animation: shake .4s; }
+/* 按钮 渐变 改纯色: 避免悬停和点击时重新合成渐变 */
+.btn-primary { background: var(--primary); border: none; }
+.btn-primary:hover { box-shadow: 0 8px 20px rgba(79, 70, 229, .35); }
+.btn-success { background: var(--success); border: none; }
+.btn-warning { background: var(--warning); border: none; color: #fff; }
+.btn-danger { background: var(--danger); border: none; }
+/* 移除 btn-danger:hover 的 shake 动画 */
 .btn-light-action {
     background: #f1f5f9; color: var(--text); border: none;
     width: 34px; height: 34px; padding: 0; border-radius: 9px;
     display: inline-flex; align-items: center; justify-content: center;
 }
-.btn-light-action:hover { background: #e2e8f0; transform: translateY(-1px); }
+.btn-light-action:hover { background: #e2e8f0; }
 .btn-light-action.danger:hover { background: var(--danger); color: #fff; }
 .ripple-circle {
     position: absolute;
@@ -276,12 +283,12 @@ a { text-decoration: none; transition: color var(--transition); }
     color: var(--text);
     min-width: 38px;
     text-align: center;
-    transition: var(--transition);
+    /* 移除 transition: 避免 hover/active 时触发重绘 */
 }
 .pagination .page-item.active .page-link {
-    background: linear-gradient(90deg, var(--primary), var(--primary-light));
+    background: var(--primary);
     color: #fff;
-    box-shadow: 0 4px 12px rgba(79, 70, 229, .35);
+    /* 移除 box-shadow: active 状态阴影在渲染时开销大 */
 }
 .pagination .page-item .page-link:hover { background: #e0e7ff; color: var(--primary); }
 
@@ -294,7 +301,7 @@ a { text-decoration: none; transition: color var(--transition); }
 }
 .form-control:focus, .form-select:focus {
     border-color: var(--primary);
-    box-shadow: 0 0 0 4px rgba(79, 70, 229, .15);
+    /* 移除 focus 时的 box-shadow: 输入框聚焦触发重绘, 在 WebView 中导致卡顿 */
 }
 .form-label { font-weight: 600; font-size: .9rem; margin-bottom: .4rem; }
 
@@ -306,41 +313,42 @@ a { text-decoration: none; transition: color var(--transition); }
     justify-content: center;
     position: relative;
     overflow: hidden;
-    background: linear-gradient(-45deg, #4f46e5, #7c3aed, #2563eb, #4338ca);
-    background-size: 400% 400%;
-    animation: gradientShift 14s ease infinite;
+    /* 静态渐变, 避免动画渐变在 WebView 中每帧重绘导致卡顿 */
+    background: linear-gradient(135deg, #4f46e5 0%, #6d28d9 50%, #4338ca 100%);
 }
 .login-page .shape {
     position: absolute;
     border-radius: 30%;
     background: rgba(255, 255, 255, .10);
-    backdrop-filter: blur(2px);
-    animation: float 9s ease-in-out infinite;
+    /* 移除 float 无限动画: 4 个元素同时持续动画会拖慢 WebView 渲染线程 */
 }
 .login-page .shape:nth-child(1) { width: 180px; height: 180px; top: 8%; left: 10%; }
-.login-page .shape:nth-child(2) { width: 120px; height: 120px; bottom: 12%; right: 12%; animation-delay: -3s; }
-.login-page .shape:nth-child(3) { width: 90px; height: 90px; top: 55%; left: 18%; animation-delay: -6s; }
-.login-page .shape:nth-child(4) { width: 60px; height: 60px; top: 20%; right: 25%; animation-delay: -4.5s; }
+.login-page .shape:nth-child(2) { width: 120px; height: 120px; bottom: 12%; right: 12%; }
+.login-page .shape:nth-child(3) { width: 90px; height: 90px; top: 55%; left: 18%; }
+.login-page .shape:nth-child(4) { width: 60px; height: 60px; top: 20%; right: 25%; }
 
 .login-card {
     position: relative;
     z-index: 2;
     width: 400px;
     max-width: 92vw;
-    background: rgba(255, 255, 255, .97);
+    /* 半透明背景改纯色: WebView 合成半透明图层昂贵, 是输入框弹出卡顿的主因 */
+    background: #ffffff;
     border-radius: 22px;
-    box-shadow: 0 25px 60px rgba(0, 0, 0, .35);
+    /* 简化阴影: 大半径阴影在 WebView 中渲染昂贵 */
+    box-shadow: 0 8px 20px rgba(0, 0, 0, .2);
     padding: 2.5rem 2.3rem;
-    animation: fadeInUp .7s cubic-bezier(.4, 0, .2, 1);
+    /* 移除 fadeInUp 入场动画: 动画期间 WebView 持续重绘半透明卡片+阴影 */
 }
 .login-card .login-icon {
     width: 70px; height: 70px; margin: 0 auto 1rem;
     border-radius: 50%;
-    background: linear-gradient(135deg, var(--primary), var(--primary-light));
+    /* 渐变改纯色 */
+    background: var(--primary);
     display: flex; align-items: center; justify-content: center;
     color: #fff; font-size: 1.8rem;
-    box-shadow: 0 12px 28px rgba(79, 70, 229, .5);
-    animation: bounceIn .8s;
+    box-shadow: 0 8px 20px rgba(79, 70, 229, .4);
+    /* 移除 bounceIn 动画: 与卡片入场动画叠加导致卡顿 */
 }
 .login-card h3 { text-align: center; font-weight: 700; margin-bottom: .3rem; }
 .login-card .subtitle { text-align: center; color: var(--text-muted); margin-bottom: 1.6rem; font-size: .9rem; }
@@ -348,17 +356,18 @@ a { text-decoration: none; transition: color var(--transition); }
     background: #f8fafc; border-right: none; border-radius: 10px 0 0 10px;
 }
 .login-card .input-group .form-control { border-left: none; border-radius: 0 10px 10px 0; }
-.login-card .input-group:focus-within { box-shadow: 0 0 0 4px rgba(79, 70, 229, .12); border-radius: 10px; }
+/* 移除 focus-within 的 box-shadow: 输入框聚焦时触发重绘导致卡顿 */
 .login-card .btn-login {
     width: 100%;
     padding: .75rem;
     font-weight: 600;
     border-radius: 10px;
-    background: linear-gradient(90deg, var(--primary), var(--primary-light));
+    /* 渐变改纯色 */
+    background: var(--primary);
     border: none;
     transition: var(--transition);
 }
-.login-card .btn-login:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(79, 70, 229, .45); }
+.login-card .btn-login:hover { box-shadow: 0 10px 24px rgba(79, 70, 229, .45); }
 .alert-login {
     background: rgba(239, 68, 68, .1); color: #b91c1c;
     border: 1px solid rgba(239, 68, 68, .25); border-radius: 10px;
@@ -369,14 +378,15 @@ a { text-decoration: none; transition: color var(--transition); }
 /* ===================== 未授权页 ===================== */
 .unauth-page {
     min-height: 100vh; display: flex; align-items: center; justify-content: center;
-    background: linear-gradient(135deg, #1e293b, #0f172a);
+    /* 渐变改纯色 */
+    background: #1e293b;
     color: #fff; text-align: center;
 }
 .unauth-page .code {
     font-size: 8rem; font-weight: 800; line-height: 1;
-    background: linear-gradient(90deg, #f59e0b, #ef4444);
-    -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
-    animation: pulse 2s infinite;
+    /* 移除 background-clip:text 渐变文字 (WebView 支持差), 改纯色 */
+    color: #f59e0b;
+    /* 移除 pulse 无限动画 */
 }
 
 /* ===================== Toast 通知 ===================== */
@@ -399,8 +409,8 @@ a { text-decoration: none; transition: color var(--transition); }
 /* ===================== 确认模态框 ===================== */
 .modal-backdrop-confirm {
     position: fixed; inset: 0; z-index: 1500;
-    background: rgba(15, 23, 42, .55);
-    backdrop-filter: blur(4px);
+    background: rgba(15, 23, 42, .6);
+    /* 移除 backdrop-filter, 加深背景透明度模拟模糊效果 */
     display: flex; align-items: center; justify-content: center;
     animation: fadeIn .25s;
 }
@@ -419,7 +429,7 @@ a { text-decoration: none; transition: color var(--transition); }
 }
 
 /* ===================== 关键帧动画 ===================== */
-@keyframes gradientShift { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+/* gradientShift 已移除: 动画渐变在 WebView 中性能极差 */
 @keyframes float { 0%, 100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-30px) rotate(15deg); } }
 @keyframes fadeInUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
 @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
